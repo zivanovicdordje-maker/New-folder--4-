@@ -215,11 +215,37 @@ const AdminPortal: React.FC<AdminPortalProps> = ({ onClose }) => {
     return (
       <div className="bg-white rounded-[40px] shadow-2xl border border-gray-100 overflow-hidden mb-12">
         <div className="p-8 border-b border-gray-100 flex flex-col md:flex-row justify-between items-center gap-6 bg-gray-50/50">
-          <div className="flex items-center gap-4">
-             <button onClick={() => setCalMonth(prev => prev === 0 ? 11 : prev - 1)} className="w-10 h-10 rounded-full flex items-center justify-center bg-white shadow-sm text-[#c8a45d] hover:scale-110 transition-transform">‹</button>
-             <h3 className="font-display text-2xl font-bold uppercase tracking-widest min-w-[200px] text-center">{months[calMonth]} {calYear}</h3>
-             <button onClick={() => setCalMonth(prev => prev === 11 ? 0 : prev + 1)} className="w-10 h-10 rounded-full flex items-center justify-center bg-white shadow-sm text-[#c8a45d] hover:scale-110 transition-transform">›</button>
-          </div>
+         <div className="flex items-center gap-4">
+   <button
+     type="button"
+     onClick={() => {
+       if (calMonth === 0) {
+         setCalMonth(11);
+         setCalYear(prev => prev - 1);
+       } else {
+         setCalMonth(prev => prev - 1);
+       }
+     }}
+     className="w-10 h-10 rounded-full flex items-center justify-center bg-white shadow-sm text-[#c8a45d] hover:scale-110 transition-transform"
+   >
+     ‹
+   </button>
+   <h3 className="font-display text-2xl font-bold uppercase tracking-widest min-w-[200px] text-center">{months[calMonth]} {calYear}</h3>
+   <button
+     type="button"
+     onClick={() => {
+       if (calMonth === 11) {
+         setCalMonth(0);
+         setCalYear(prev => prev + 1);
+       } else {
+         setCalMonth(prev => prev + 1);
+       }
+     }}
+     className="w-10 h-10 rounded-full flex items-center justify-center bg-white shadow-sm text-[#c8a45d] hover:scale-110 transition-transform"
+   >
+     ›
+   </button>
+</div>
           <div className="flex gap-4">
              <div className="bg-white px-6 py-3 rounded-2xl shadow-sm border border-gray-100 text-center">
                 <div className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">Rezervacije</div>
